@@ -58,13 +58,13 @@
     <label>Commencement date</label>
     <input type="date" id="start">
     <label>Signature</label>
-    <div class="tabs"><button type="button" id="tDraw" class="on">Draw</button><button type="button" id="tType">Type</button></div>
-    <div id="drawBox">
+    <div class="tabs" style="display:none"><button type="button" id="tDraw">Draw</button><button type="button" id="tType" class="on">Type</button></div>
+    <div id="drawBox" style="display:none">
       <canvas id="pad"></canvas>
       <div class="row"><span class="hint">Sign with your finger or mouse</span><button class="link" type="button" id="clear">Clear</button></div>
     </div>
-    <div id="typeBox" style="display:none">
-      <input type="text" id="typed" placeholder="Type your name">
+    <div id="typeBox">
+      <input type="text" id="typed" placeholder="Type your full name as your signature">
     </div>
     <div class="agree"><input type="checkbox" id="ok"><label for="ok" style="margin:0;font-weight:normal;color:#0F2540">I have read and understood this Agreement and I agree to sign it electronically. I understand my electronic signature is legally binding.</label></div>
     <button id="go">Sign and finish</button>
@@ -83,7 +83,7 @@ function apiPost(body){return fetch(API,{method:'POST',headers:{'Content-Type':'
   .then(function(r){return r.json();}).then(function(j){if(j.error)throw new Error(j.error);return j;});}
 function showMsg(code){var m=MSG[code]||['Sorry','Something went wrong ('+code+'). Please try again, or contact Onyx Engagement Limited.'];
   document.getElementById('main').innerHTML='<div class="done"><h1>'+m[0]+'</h1><p>'+m[1]+'</p></div>';}
-var C = null, baseBytes = null, mode = 'draw', drawn = false;
+var C = null, baseBytes = null, mode = 'type', drawn = false;
 var NAVY = [15/255, 37/255, 64/255];
 
 function b64ToBytes(b64){var s=atob(b64),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a;}
