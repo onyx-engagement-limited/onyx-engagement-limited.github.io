@@ -158,7 +158,7 @@ document.getElementById('go').onclick=function(){
   g.disabled=true; g.textContent='Signing…';
   lookupIp().then(function(net){
   apiGet('now').then(function(t){ build(fullName,company,start,sig,t,net).then(function(b64){
-      apiPost({api:'submit',t:TOKEN,data:{pdf:b64,fullName:fullName,company:company,start:start,ip:net.ip,place:net.place}}).then(function(){
+      apiPost({api:'submit',t:TOKEN,data:{pdf:b64,fullName:fullName,company:company,start:start,ip:net.ip,place:net.place,method:(mode==='type'?'typed':'drawn'),device:navigator.userAgent.slice(0,200)}}).then(function(){
         document.getElementById('main').innerHTML='<div class="done"><h1>Thank you, '+fullName.split(' ')[0]+'!</h1><p>Your agreement is signed. A copy has been emailed to you.</p></div>';
       }).catch(function(e){fail(e.message==='signed'?MSG.signed[1]:'Could not save your signature, please try again. ('+(e.message||e)+')');});
     }).catch(function(e){fail('Something went wrong building the document: '+e.message);});
@@ -188,27 +188,6 @@ async function build(fullName,company,start,sigUrl,t,net){
   p4.drawImage(png,{x:140,y:447,width:png.width*s,height:png.height*s});
   p4.drawText(t.today,{x:76,y:395,size:12,font:reg,color:navy});
 
-  // Page 5 - signing certificate
-  var c=doc.addPage([595.28,841.89]), y=760;
-  c.drawRectangle({x:0,y:830,width:595.28,height:11.89,color:navy});
-  c.drawText('SIGNING CERTIFICATE',{x:59,y:y,size:18,font:bold,color:navy}); y-=22;
-  c.drawText('Onyx Engagement Limited - Worker HMRC Compliance Agreement',{x:59,y:y,size:11,font:reg,color:grey}); y-=40;
-  var rows=[['Signer',fullName],['Email',C.email],['Company registration no.',company],['Commencement date',start],
-    ['Invitation sent',C.sent],['First opened',C.viewed],['Signed',t.now],
-    ['Signing method','Electronic signature via private emailed link ('+(mode==='type'?'typed':'drawn')+')'],
-    ['Device',navigator.userAgent.slice(0,95)],['Original contract SHA-256',C.originalHash.slice(0,32)],['',C.originalHash.slice(32)]];
-  rows.forEach(function(r){
-    c.drawText(r[0],{x:59,y:y,size:10,font:bold,color:grey});
-    c.drawText(String(r[1]||''),{x:220,y:y,size:fit(String(r[1]||''),reg,10,320),font:reg,color:navy});
-    if(r[0]) c.drawLine({start:{x:59,y:y-8},end:{x:536,y:y-8},thickness:.5,color:L.rgb(.85,.88,.91)});
-    y-=26;
-  });
-  y-=26;
-  c.drawText('Signature',{x:59,y:y,size:10,font:bold,color:grey});
-  c.drawImage(png,{x:220,y:y-8,width:png.width*Math.min(200/png.width,40/png.height),height:png.height*Math.min(200/png.width,40/png.height)});
-  y-=60;
-  c.drawText('The signer confirmed they had read and understood the Agreement and agreed to sign electronically.',{x:59,y:y,size:9,font:reg,color:grey});
-  c.drawText('The fingerprint of this signed file is recorded by Onyx Engagement Limited at the time of signing.',{x:59,y:y-14,size:9,font:reg,color:grey});
   doc.setTitle('Onyx Engagement Limited - Worker HMRC Compliance Agreement - '+fullName);
   return await doc.saveAsBase64();
 }
