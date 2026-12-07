@@ -178,14 +178,14 @@ async function build(fullName,company,start,sigUrl,t,net){
   p1.drawRectangle({x:396,y:545,width:150,height:17,color:L.rgb(0xF6/255,0xF9/255,0xFB/255)});
   p1.drawText(fullName,{x:397.2,y:550.7,size:fit(fullName,bold,11,145),font:bold,color:navy});
   // Page 1 - parties lines
-  p1.drawText(fullName,{x:216,y:420.2,size:fit(fullName,reg,10.5,315),font:reg,color:navy});
-  p1.drawText(company,{x:216,y:391.3,size:fit(company,reg,10.5,315),font:reg,color:navy});
-  p1.drawText(start,{x:216,y:362.5,size:10.5,font:reg,color:navy});
+  p1.drawText(fullName,{x:282,y:420.2,size:fit(fullName,reg,10.5,250),font:reg,color:navy});
+  p1.drawText(company,{x:282,y:391.3,size:fit(company,reg,10.5,250),font:reg,color:navy});
+  p1.drawText(start,{x:282,y:362.5,size:10.5,font:reg,color:navy});
 
   // Page 4 - signature block
   p4.drawText(fullName,{x:76,y:512,size:fit(fullName,reg,12,410),font:reg,color:navy});
-  var png=await doc.embedPng(sigUrl), maxW=230, maxH=34, s=Math.min(maxW/png.width,maxH/png.height);
-  p4.drawImage(png,{x:76,y:446,width:png.width*s,height:png.height*s});
+  var png=await doc.embedPng(sigUrl), maxW=260, maxH=34, s=Math.min(maxW/png.width,maxH/png.height);
+  p4.drawImage(png,{x:140,y:447,width:png.width*s,height:png.height*s});
   p4.drawText(t.today,{x:76,y:395,size:12,font:reg,color:navy});
 
   // Page 5 - signing certificate
@@ -203,7 +203,7 @@ async function build(fullName,company,start,sigUrl,t,net){
     if(r[0]) c.drawLine({start:{x:59,y:y-8},end:{x:536,y:y-8},thickness:.5,color:L.rgb(.85,.88,.91)});
     y-=26;
   });
-  y-=10;
+  y-=26;
   c.drawText('Signature',{x:59,y:y,size:10,font:bold,color:grey});
   c.drawImage(png,{x:220,y:y-8,width:png.width*Math.min(200/png.width,40/png.height),height:png.height*Math.min(200/png.width,40/png.height)});
   y-=60;
