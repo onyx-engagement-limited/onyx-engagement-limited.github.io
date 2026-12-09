@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box}
   body{margin:0;font-family:Lato,Arial,sans-serif;background:#EEF2F5;color:#0F2540}
@@ -28,7 +28,7 @@
   .tabs button{flex:0 0 auto;padding:7px 14px;border:1px solid #c5d0da;background:#fff;border-radius:20px;cursor:pointer;font-size:14px}
   .tabs button.on{background:#0F2540;color:#fff;border-color:#0F2540}
   #pad{width:100%;height:170px;border:1px dashed #9fb0bf;border-radius:6px;touch-action:none;background:#FCFDFE;cursor:crosshair}
-  #typed{font-family:'Dancing Script',cursive;font-weight:400;font-size:30px}
+  #typed{font-family:'Great Vibes',cursive;font-weight:400;font-size:36px}
   .row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
   .link{background:none;border:none;color:#1B9BB8;cursor:pointer;font-size:14px;padding:0}
   .agree{display:flex;gap:10px;align-items:flex-start;margin:20px 0;font-size:15px;line-height:1.4}
@@ -125,8 +125,8 @@ function signaturePng(){
   var src;
   if(mode==='type'){
     var t=document.getElementById('typed').value.trim(); if(!t) return null;
-    src=document.createElement('canvas'); src.width=1400; src.height=260;
-    var x=src.getContext('2d'); x.fillStyle='#0F2540'; x.font="400 150px 'Dancing Script', cursive"; x.textBaseline='middle'; x.fillText(t,20,130);
+    src=document.createElement('canvas'); src.width=1500; src.height=300;
+    var x=src.getContext('2d'); x.fillStyle='#0F2540'; x.font="400 160px 'Great Vibes', cursive"; x.textBaseline='middle'; x.fillText(t,30,150);
   } else { if(!drawn) return null; src=pad; }
   var w=src.width,h=src.height,data=src.getContext('2d').getImageData(0,0,w,h).data,minX=w,minY=h,maxX=-1,maxY=-1;
   for(var y=0;y<h;y++)for(var x2=0;x2<w;x2++){if(data[(y*w+x2)*4+3]>10){if(x2<minX)minX=x2;if(x2>maxX)maxX=x2;if(y<minY)minY=y;if(y>maxY)maxY=y;}}
